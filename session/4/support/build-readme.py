@@ -4,7 +4,7 @@ import configparser
 def load_graph_from_ini(filename='data.ini') -> dict:
     """Load the adventure game graph from INI file"""
     config = configparser.ConfigParser()
-    config.read(filename)
+    config.read(filename, encoding='utf-8')
 
     data = {}
 

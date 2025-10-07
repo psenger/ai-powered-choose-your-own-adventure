@@ -8,7 +8,7 @@ def load_graph_from_ini(filename='bad-data.ini') -> dict:
     config = configparser.ConfigParser()
     data = {}
     try:
-        files_read = config.read(filename)
+        files_read = config.read(filename, encoding='utf-8')
         if not files_read:
             logging.error(f"Could not read file: {filename}")
             return {}
@@ -33,7 +33,7 @@ def load_stories(filename='bad-stories.ini') -> dict:
     config = configparser.ConfigParser()
     data = {}
     try:
-        files_read = config.read(filename)
+        files_read = config.read(filename, encoding='utf-8')
         if not files_read:
             logging.error(f"Could not read file: {filename}")
             return {}
