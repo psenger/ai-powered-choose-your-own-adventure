@@ -223,7 +223,7 @@ def load_graph_from_ini(filename='data.ini') -> dict:
     config = configparser.ConfigParser()
     data = {}
     try:
-        files_read = config.read(filename, encoding='utf-8')
+        files_read = config.read(filename, encoding='utf-16')
         if not files_read:
             logging.error(f"Could not read file: {filename}")
             return {}
@@ -248,7 +248,7 @@ def load_stories_from_ini(filename='stories.ini') -> dict:
     config = configparser.ConfigParser()
     data = {}
     try:
-        files_read = config.read(filename, encoding='utf-8')
+        files_read = config.read(filename, encoding='utf-16')
         if not files_read:
             logging.error(f"Could not read file: {filename}")
             return {}

@@ -4,7 +4,7 @@ import configparser
 def load_graph_from_ini(filename='data.ini') -> dict:
     """Load the adventure game graph from INI file"""
     config = configparser.ConfigParser()
-    config.read(filename, encoding='utf-8')
+    config.read(filename, encoding='utf-16')
 
     data = {}
 
@@ -75,7 +75,7 @@ def update_readme_with_mermaid(readme_file='README.md', graph_data=None):
 
     # Read the current README content
     try:
-        with open(readme_file, 'r', encoding='utf-8') as f:
+        with open(readme_file, 'r', encoding='utf-16') as f:
             content = f.read()
     except FileNotFoundError:
         print(f"Error: {readme_file} not found!")
@@ -106,7 +106,7 @@ def update_readme_with_mermaid(readme_file='README.md', graph_data=None):
     new_content = content[:start_pos] + new_mermaid + content[end_pos:]
 
     # Write back to README
-    with open(readme_file, 'w', encoding='utf-8') as f:
+    with open(readme_file, 'w', encoding='utf-16') as f:
         f.write(new_content)
 
     print(f"Successfully updated {readme_file} with new mermaid graph!")

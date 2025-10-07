@@ -4,7 +4,7 @@ import configparser
 def load_graph_from_ini(filename='data.ini') -> dict:
 
     config = configparser.ConfigParser()
-    config.read(filename, encoding='utf-8')
+    config.read(filename, encoding='utf-16')
     data = {}
 
     for section in config.sections():
@@ -21,7 +21,7 @@ def load_graph_from_ini(filename='data.ini') -> dict:
 
 def load_stories(filename='stories.ini') -> dict:
     config = configparser.ConfigParser()
-    config.read(filename, encoding='utf-8')
+    config.read(filename, encoding='utf-16')
 
     data = {}
 
