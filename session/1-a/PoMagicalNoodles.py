@@ -7,8 +7,8 @@ print("=" * 40)
 customer_name = input("Greetings, What is your name? ")
 
 print(f"\nWelcome, {customer_name} to our wonderful dumpling restaurant.")
-toppings = []
-available_toppings = ["vegemite", "kangaroo", "tim-tam", "fairy-bread", "sprinkles"]
+customer_toppings = []
+toppings = ["vegemite", "kangaroo", "tim-tam", "fairy-bread", "sprinkles",]
 cost_of_topping = 5.00
 cost_of_each_dumpling_bowl = 6.00
 
@@ -18,28 +18,28 @@ print(f"Toppings per Dumpling Bowl cost ${cost_of_topping} each.")
 print("Press Enter without a number to finish selecting toppings.")
 print("The Available Toppings are: ")
 count = 0
-for topping in available_toppings:
+for topping in toppings:
     print(f"{count} - {topping}")
-    count  = count + 1
+    count += 1
 
+### Lets ask the user what they want on the Dumpling order - Toppings.
 while True:
-    topping_number = input(f"What topping do you want (enter 0-{len(available_toppings) - 1})? ")
-
-    # Check if user wants to exit
-    if topping_number.strip() == "":
-        break
+    topping_number = input(f"What topping do you want (enter 0-{len(toppings) - 1})? ")
 
     try:
+        # Check if user wants to exit
+        if topping_number.strip() == "":
+            break
         topping_number = int(topping_number)
 
         # Validate the input is within range
-        if topping_number < 0 or topping_number >= len(available_toppings):
+        if topping_number < 0 or topping_number >= len(toppings):
             print(
-                f"Warning: {topping_number} is not a valid option. Please choose between 0 and {len(available_toppings)}.")
+                f"Warning: {topping_number} is not a valid option. Please choose between 0 and {len(toppings)}.")
             continue
 
         # Add the selected topping
-        toppings.append(available_toppings[topping_number])
+        customer_toppings.append(toppings[topping_number])
 
         if len(toppings) >= 3:
             print("Wow that's a lot of toppings, are you sure?")
@@ -48,7 +48,7 @@ while True:
     except:
         pass
 
-print(f"Thank you {customer_name}, you have selected the following yummy toppings: {toppings}")
+print(f"Thank you {customer_name}, you have selected the following yummy toppings: {customer_toppings}")
 asked_to_continue = input("do you wish to continue (no or yes)? ")
 if asked_to_continue.lower().strip() == "no" or asked_to_continue.lower().strip() == "n":
     exit()
@@ -62,14 +62,15 @@ while True:
     except:
         pass
 
-cost_of_each_dumpling_bowl_with_toppings = cost_of_each_dumpling_bowl + (len(toppings) * cost_of_topping)
+how_many_toppings = len(customer_toppings)
+cost_of_each_dumpling_bowl_with_toppings = cost_of_each_dumpling_bowl + (how_many_toppings * cost_of_topping)
 subtotal = number_of_dumpling_bowls * cost_of_each_dumpling_bowl_with_toppings
-gst = subtotal * 0.10
+gst = subtotal * 0.10 # 10% for gst
 total = subtotal + gst
 print()
 print(f"Each Dumpling Bowl costs: ${cost_of_each_dumpling_bowl}")
 print(f"Number of Dumpling Bowls: {number_of_dumpling_bowls}")
-print(f"Cost per Dumpling Bowl with toppings: ${cost_of_each_dumpling_bowl} + ({len(toppings)} x ${cost_of_topping}) = ${cost_of_each_dumpling_bowl_with_toppings}")
+print(f"Cost per Dumpling Bowl with toppings: ${cost_of_each_dumpling_bowl} + ({how_many_toppings} x ${cost_of_topping}) = ${cost_of_each_dumpling_bowl_with_toppings}")
 print()
 print(f"Subtotal: {number_of_dumpling_bowls} Dumpling Bowls × ${cost_of_each_dumpling_bowl_with_toppings} = ${subtotal}")
 print("."*10)
