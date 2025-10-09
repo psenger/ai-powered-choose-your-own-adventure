@@ -29,14 +29,14 @@ chmod +x main.py
 
 ## 🃏 Card Guide
 
-| Card | What It Does | Strategy Tip |
-|------|-------------|--------------|
-| 🐍💥 **Exploding Python** | Eliminates you unless you have a Defuse | Avoid drawing this! |
-| 🧯 **Defuse** | Save yourself from explosion | Keep it until you need it |
-| 👀 **Peek** | See top 3 cards | Use before drawing |
-| 🔀 **Shuffle** | Randomize the deck | Use when you know Python is on top |
-| ⏭️ **Skip** | End turn without drawing | Skip when deck is dangerous |
-| 🪶 **Safe** | Nothing happens | Just padding |
+| Card                      | What It Does                            | Strategy Tip                       |
+|---------------------------|-----------------------------------------|------------------------------------|
+| 🐍💥 **Exploding Python** | Eliminates you unless you have a Defuse | Avoid drawing this!                |
+| 🧯 **Defuse**             | Save yourself from explosion            | Keep it until you need it          |
+| 👀 **Peek**               | See top 3 cards                         | Use before drawing                 |
+| 🔀 **Shuffle**            | Randomize the deck                      | Use when you know Python is on top |
+| ⏭️ **Skip**               | End turn without drawing                | Skip when deck is dangerous        |
+| 🪶 **Safe**               | Nothing happens                         | Just padding                       |
 
 ## 🧪 Testing
 
